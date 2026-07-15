@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IN HOUSE CAR DETAIL — Estética automotiva a domicílio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#011125;
+    --surface:#071b34;
+    --surface-2:#0d2440;
+    --border:#1c3a5c;
+    --gold:#ba8a3c;
+    --gold-bright:#d9ac66;
+    --gold-dim:#8a6a2e;
+    --text:#f2ede2;
+    --text-muted:#9fb0c2;
+    --danger:#c05a4a;
+    --ok:#5f9f7a;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold-dim);color:#000;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Bebas Neue',sans-serif;letter-spacing:0.02em;font-weight:400;margin:0;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--gold-dim);display:inline-block;}
+  button{font-family:inherit;cursor:pointer;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 30px;border-radius:999px;border:1px solid transparent;
+    font-weight:600;font-size:15px;transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#181510;}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(186,138,60,0.3);}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold-bright);}
+  .btn:disabled{opacity:0.35;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(1,17,37,0.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-dim);}
+  .logo{display:flex;flex-direction:column;line-height:0.85;}
+  .logo b{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em;color:var(--text);}
+  .logo span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.3em;color:var(--gold);margin-top:3px;}
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color .15s;}
+  .nav-links a:hover{color:var(--gold-bright);}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:26px;padding:4px;}
+  .mobile-menu{
+    display:none;position:fixed;inset:76px 0 0 0;background:var(--bg);z-index:99;
+    flex-direction:column;padding:30px 24px;gap:26px;
+  }
+  .mobile-menu a{font-family:'Bebas Neue';font-size:28px;color:var(--text);text-decoration:none;}
+  .mobile-menu.open{display:flex;}
+
+  /* HERO */
+  .hero{
+    padding:150px 0 90px;position:relative;
+    background:
+      radial-gradient(60% 50% at 85% 10%, rgba(186,138,60,0.14), transparent),
+      var(--bg);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:0.98;}
+  .hero h1 .gold{color:var(--gold-bright);}
+  .hero p.lead{font-size:18px;color:var(--text-muted);max-width:480px;margin:22px 0 32px;line-height:1.6;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-note{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 8px var(--ok);}
+
+  .hero-badge{
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .hero-badge img{
+    width:100%;max-width:420px;border-radius:50%;
+    filter:drop-shadow(0 20px 60px rgba(0,0,0,0.55));
+  }
+  .hero-badge .ring{
+    position:absolute;inset:0;margin:auto;width:100%;max-width:460px;aspect-ratio:1;
+    border-radius:50%;border:1px solid rgba(186,138,60,0.35);
+    animation:spin 26s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){ .hero-badge .ring{animation:none;} }
+
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(32px,4.5vw,46px);margin-top:14px;}
+  .section-head p{color:var(--text-muted);font-size:16px;margin-top:14px;line-height:1.6;}
+
+  /* REQUISITO CALLOUT */
+  .requisito{
+    display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--gold-dim);
+    border-radius:var(--radius);padding:20px 24px;margin-top:40px;
+  }
+  .requisito svg{width:28px;height:28px;color:var(--gold);flex:0 0 auto;margin-top:2px;}
+  .requisito b{display:block;color:var(--gold-bright);font-size:15px;margin-bottom:4px;}
+  .requisito p{margin:0;color:var(--text-muted);font-size:14px;line-height:1.6;}
+
+  /* SERVICES */
+  #servicos{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .service-card{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px 26px;transition:border-color .2s, transform .2s;text-align:left;width:100%;color:inherit;
+  }
+  .service-card:hover{border-color:var(--gold-dim);transform:translateY(-3px);}
+  .service-icon{width:44px;height:44px;color:var(--gold);margin-bottom:20px;}
+  .service-card h3{font-size:22px;letter-spacing:0.03em;margin-bottom:10px;color:var(--text);}
+  .service-card p{font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;}
+  .service-card .tag{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--gold-dim);letter-spacing:0.06em;
+  }
+  .service-card:hover .tag{color:var(--gold-bright);}
+
+  /* MODAL */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(1,10,20,0.75);z-index:200;
+    align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:16px;max-width:640px;width:100%;
+    padding:36px;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:18px;right:18px;background:var(--surface);border:1px solid var(--border);
+    border-radius:50%;width:34px;height:34px;color:var(--text-muted);font-size:16px;line-height:1;
+  }
+  .modal-close:hover{color:var(--gold-bright);border-color:var(--gold-dim);}
+  .modal-icon{width:40px;height:40px;color:var(--gold);margin-bottom:16px;}
+  .modal h3{font-size:28px;margin-bottom:8px;}
+  .modal .desc{color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:22px;}
+  .modal-list{margin:0 0 22px;padding:0;list-style:none;}
+  .modal-list li{font-size:14px;color:var(--text);padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed var(--border);}
+  .modal-list li:last-child{border-bottom:none;}
+  .modal-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700;}
+  .modal-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+  .photo-slot{
+    aspect-ratio:1;border:1px dashed var(--border);border-radius:10px;display:flex;align-items:center;
+    justify-content:center;color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:10px;
+    text-align:center;padding:6px;
+  }
+  .modal-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .step{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px 24px;position:relative;
+  }
+  .step-icon{width:36px;height:36px;color:var(--gold);margin-bottom:18px;}
+  .step h3{font-size:20px;margin:0 0 10px;color:var(--text);}
+  .step p{color:var(--text-muted);font-size:14px;line-height:1.6;margin:0;}
+
+  /* BOOKING */
+  #agendamento{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .booking-card{
+    max-width:720px;margin:0 auto;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .stepper{display:flex;border-bottom:1px solid var(--border);}
+  .stepper .s{
+    flex:1;text-align:center;padding:16px 8px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--text-muted);letter-spacing:0.06em;border-bottom:2px solid transparent;
+  }
+  .stepper .s.active{color:var(--gold-bright);border-bottom-color:var(--gold);}
+  .stepper .s.done{color:var(--gold-dim);}
+  .booking-body{padding:34px;}
+  .booking-body h3{font-size:24px;color:var(--text);margin-bottom:6px;}
+  .booking-body .sub{color:var(--text-muted);font-size:14px;margin-bottom:26px;}
+
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .pick{
+    border:1px solid var(--border);background:var(--surface);border-radius:10px;
+    padding:16px;text-align:left;color:var(--text);transition:all .15s;
+  }
+  .pick:hover{border-color:var(--gold-dim);}
+  .pick.selected{border-color:var(--gold);background:rgba(186,138,60,0.1);}
+  .pick b{display:block;font-size:15px;font-weight:600;}
+  .pick span{display:block;font-size:12px;color:var(--text-muted);margin-top:4px;}
+
+  .date-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
+  .date-chip{
+    flex:0 0 auto;border:1px solid var(--border);background:var(--surface);border-radius:10px;
+    padding:14px 18px;text-align:center;min-width:92px;color:var(--text);
+  }
+  .date-chip .dow{font-family:'JetBrains Mono';font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;}
+  .date-chip .dnum{font-family:'Bebas Neue';font-size:26px;margin-top:4px;}
+  .date-chip:hover{border-color:var(--gold-dim);}
+  .date-chip.selected{border-color:var(--gold);background:rgba(186,138,60,0.1);}
+
+  .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;}
+  .time-slot{
+    border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:12px 6px;
+    text-align:center;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);
+  }
+  .time-slot:hover:not(:disabled){border-color:var(--gold-dim);}
+  .time-slot.selected{border-color:var(--gold);background:rgba(186,138,60,0.14);color:var(--gold-bright);}
+  .time-slot:disabled{opacity:0.3;text-decoration:line-through;cursor:not-allowed;}
+  .hint{font-size:13px;color:var(--text-muted);margin-top:14px;font-family:'JetBrains Mono',monospace;}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;}
+  .field input,.field textarea{
+    background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+    color:var(--text);font-family:'Inter';font-size:14px;outline:none;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--gold);}
+  .field textarea{resize:vertical;min-height:70px;}
+
+  .check-box{
+    grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;
+  }
+  .check-box.invalid{border-color:var(--danger);}
+  .check-box input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold);flex:0 0 auto;}
+  .check-box .txt b{display:block;font-size:14px;color:var(--text);margin-bottom:3px;}
+  .check-box .txt span{font-size:12px;color:var(--text-muted);line-height:1.5;}
+
+  .booking-nav{display:flex;justify-content:space-between;padding:0 34px 34px;}
+
+  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:22px;}
+  .summary-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--border);gap:12px;}
+  .summary-row:last-child{border-bottom:none;}
+  .summary-row span:first-child{color:var(--text-muted);flex:0 0 auto;}
+  .summary-row span:last-child{font-weight:600;text-align:right;}
+
+  /* TICKET */
+  .ticket-wrap{padding:34px;}
+  .ticket{
+    background:var(--surface);border:1px solid var(--gold-dim);border-radius:14px;position:relative;
+    padding:30px;font-family:'JetBrains Mono',monospace;
+  }
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;width:22px;height:22px;background:var(--surface-2);border:1px solid var(--gold-dim);
+    border-radius:50%;top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed var(--gold-dim);padding-bottom:16px;margin-bottom:16px;}
+  .ticket-top b{font-family:'Bebas Neue';font-size:26px;letter-spacing:0.04em;color:var(--gold-bright);}
+  .ticket-code{font-size:12px;color:var(--gold);text-align:right;}
+  .ticket-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--text-muted);gap:12px;}
+  .ticket-row b{color:var(--text);font-weight:600;text-align:right;}
+  .ticket-ok{
+    margin-top:18px;padding:10px;text-align:center;font-size:12px;letter-spacing:0.08em;
+    background:rgba(95,159,122,0.14);color:var(--ok);border-radius:8px;text-transform:uppercase;
+  }
+
+  /* CONTATO / FOOTER */
+  footer{padding:80px 0 40px;}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-bottom:60px;}
+  .foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .foot-brand img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-dim);}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+  .foot-col p, .foot-col a{color:var(--text-muted);font-size:14px;line-height:2;text-decoration:none;display:block;}
+  .foot-col a:hover{color:var(--gold-bright);}
+  .foot-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;color:var(--text-muted);font-size:12px;font-family:'JetBrains Mono',monospace;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding:120px 0 60px;}
+    .hero-badge{order:-1;margin-bottom:10px;}
+    .hero-badge img{max-width:260px;}
+    .hero-badge .ring{max-width:290px;}
+    .service-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .pick-grid{grid-template-columns:1fr;}
+    .time-grid{grid-template-columns:repeat(3,1fr);}
+    .form-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:30px;}
+    .booking-body{padding:24px;}
+    .booking-nav{padding:0 24px 24px;}
+    .stepper .s{font-size:9px;padding:12px 4px;}
+    .modal{padding:26px;}
+    .modal-gallery{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <img src="inhouse img.jpeg" alt="IN HOUSE CAR DETAIL">
+      <div class="logo"><b>IN HOUSE</b><span>CAR DETAIL</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#agendamento">Agendar</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <button class="btn btn-gold" style="padding:10px 22px;font-size:13px;" onclick="document.getElementById('agendamento').scrollIntoView()">Agendar</button>
+    <button class="burger" id="burgerBtn">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicos">Serviços</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#agendamento">Agendar</a>
+    <a href="#contato">Contato</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Estética automotiva a domicílio</div>
+      <h1>SEU CARRO<br>IMPECÁVEL,<br><span class="gold">SEM SAIR DE CASA.</span></h1>
+      <p class="lead">A IN HOUSE CAR DETAIL não tem loja física — a gente leva os produtos e equipamentos até a sua garagem. Você escolhe o serviço, o dia e o horário, e cuidamos do seu carro no seu endereço.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" onclick="document.getElementById('agendamento').scrollIntoView()">Agendar meu horário</button>
+        <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+      </div>
+      <div class="hero-note"><span class="dot"></span> Atendimento aos sábados e domingos, com horário confirmado na hora</div>
+    </div>
+    <div class="hero-badge">
+      <div class="ring"></div>
+      <img src="in houseimg .jpeg" alt="IN HOUSE CAR DETAIL">
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Serviços</h2>
+      <p>Serviços de lavagem e estética executados na sua casa, com nossos próprios produtos e equipamentos. Toque em um serviço para ver o que está incluso e fotos.</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+
+    <div class="requisito">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L20 7 V13 C20 18 16.5 21 12 22 C7.5 21 4 18 4 13 V7 Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12 L11 14.5 L15.5 9.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      <div>
+        <b>Único requisito: água e energia no local</b>
+        <p>Como não temos estrutura própria fixa, precisamos apenas que o seu endereço tenha um ponto de água (torneira/mangueira) e uma tomada de energia acessíveis para realizarmos o serviço. Todo o restante — produtos, panos, aspirador, equipamentos — nós levamos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Do agendamento ao carro limpo</div>
+      <h2>Como funciona</h2>
+      <p>Sem loja, sem deixar o carro em lugar nenhum — o atendimento acontece inteiro no seu endereço.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="30" rx="3" stroke="currentColor" stroke-width="2"/><line x1="8" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="2"/><line x1="16" y1="6" x2="16" y2="14" stroke="currentColor" stroke-width="2"/><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="28" r="2" fill="currentColor"/></svg>
+        <h3>Escolha o serviço e o horário</h3>
+        <p>Veja o que está incluso em cada serviço e selecione um horário livre no sábado ou domingo.</p>
+      </div>
+      <div class="step">
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none"><path d="M24 4 L40 14 V26 C40 34 33 39 24 42 C15 39 8 34 8 26 V14 Z" stroke="currentColor" stroke-width="2"/><path d="M17 24 L22 29 L31 18" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <h3>Deixe o local pronto</h3>
+        <p>Garanta um ponto de água e uma tomada de energia acessíveis no dia — é só o que precisamos encontrar por lá.</p>
+      </div>
+      <div class="step">
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none"><path d="M6 30 L10 18 Q13 12 20 12 L28 12 Q35 12 38 18 L42 30" stroke="currentColor" stroke-width="2" fill="none"/><line x1="4" y1="30" x2="44" y2="30" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <h3>A gente chega e executa</h3>
+        <p>Chegamos com tudo que precisamos e realizamos o serviço combinado direto na sua garagem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agendamento">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Agenda</div>
+      <h2>Marcar horário</h2>
+      <p>Vagas limitadas por dia. Horário reservado some da lista automaticamente para os próximos clientes.</p>
+    </div>
+
+    <div class="booking-card">
+      <div class="stepper" id="stepper"></div>
+      <div class="booking-body" id="bookingBody"></div>
+      <div class="booking-nav" id="bookingNav"></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <img src="{{LOGO_MED}}" alt="IN HOUSE CAR DETAIL">
+          <div class="logo"><b>IN HOUSE</b><span>CAR DETAIL</span></div>
+        </div>
+        <p>Estética automotiva sem loja física: levamos produtos e equipamentos até a sua garagem. Você só precisa de água e energia no local — o resto é com a gente.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="tel:+55">(00) 00000-0000</a>
+        <a href="mailto:contato@inhousecardetail.com">contato@inhousecardetail.com</a>
+        <p>Atendimento: sáb e dom</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#agendamento">Agendar</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 IN HOUSE CAR DETAIL</span>
+      <span>Agenda 100% digital</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const SERVICES = [
+  {
+    id:'ext', name:'Lavagem por fora', icon:'ext',
+    short:'Lavagem completa da carroceria, rodas e vidros externos.',
+    long:'Lavagem externa feita com produtos próprios para não riscar a pintura: pré-lavagem, sabão neutro, limpeza das rodas e caixas de roda, vidros externos e secagem com panos de microfibra.',
+    includes:['Pré-lavagem e lavagem com sabão neutro','Limpeza de rodas e caixas de roda','Vidros externos','Secagem com microfibra'],
+  },
+  {
+    id:'int', name:'Lavagem por dentro', icon:'int',
+    short:'Aspiração, limpeza de bancos, painel e forração interna.',
+    long:'Limpeza interna completa: aspiração de bancos, tapetes e porta-malas, limpeza de painel, console e vidros internos, com produtos próprios para cada tipo de superfície.',
+    includes:['Aspiração de bancos, tapetes e porta-malas','Limpeza de painel e console','Vidros internos','Perfumador (opcional)'],
+  },
+  {
+    id:'ext_int', name:'Lavagem por dentro e fora', icon:'both',
+    short:'Combinação da lavagem externa com a limpeza interna completa.',
+    long:'Une os dois serviços acima em um único atendimento: carroceria, rodas e vidros externos, mais aspiração e limpeza interna completa.',
+    includes:['Tudo da lavagem por fora','Tudo da lavagem por dentro','Atendimento em uma única visita'],
+  },
+  {
+    id:'detalhada', name:'Lavagem detalhada completa', icon:'shine',
+    short:'Processo minucioso em cada detalhe, interno e externo.',
+    long:'Vai além da lavagem tradicional: atenção a frisos, ralos, entradas de ar, rodas com maior detalhamento e cuidado extra em cada parte do veículo, dentro e fora.',
+    includes:['Tudo da lavagem por dentro e fora','Detalhamento de frisos e frestas','Limpeza detalhada de rodas','Acabamento com maior tempo dedicado'],
+  },
+  {
+    id:'motor', name:'Lavagem de motor e cofre', icon:'engine',
+    short:'Higienização segura do compartimento do motor.',
+    long:'Limpeza do cofre do motor com técnica e produtos adequados para não expor componentes elétricos sensíveis à água.',
+    includes:['Proteção de componentes elétricos antes da lavagem','Limpeza com produtos desengraxantes próprios para motor','Secagem do compartimento'],
+  },
+  {
+    id:'polimento', name:'Polimento', icon:'polish',
+    short:'Remoção de riscos leves e restauração do brilho da pintura.',
+    long:'Polimento técnico para remover riscos superficiais, marcas de oxidação leve e devolver o brilho da pintura, com produtos e boinas apropriadas.',
+    includes:['Avaliação da pintura antes de iniciar','Remoção de riscos leves e swirls','Restauração do brilho'],
+  },
+];
+
+const ICONS = {
+  ext:'<path d="M4 30 L8 18 Q11 12 18 12 L30 12 Q37 12 40 18 L44 30" stroke="currentColor" stroke-width="2" fill="none"/><line x1="2" y1="30" x2="46" y2="30" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6 L10 10 M14 4 L16 9" stroke="currentColor" stroke-width="2"/>',
+  int:'<path d="M14 34 L14 20 Q14 14 20 14 L28 14 Q34 14 34 20 L34 34" stroke="currentColor" stroke-width="2" fill="none"/><line x1="10" y1="34" x2="38" y2="34" stroke="currentColor" stroke-width="2"/><line x1="18" y1="20" x2="30" y2="20" stroke="currentColor" stroke-width="2"/>',
+  both:'<circle cx="16" cy="24" r="11" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2" fill="none" opacity="0.55"/>',
+  shine:'<path d="M24 6 L27 19 L40 22 L27 25 L24 38 L21 25 L8 22 L21 19 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+  engine:'<rect x="10" y="16" width="28" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><line x1="16" y1="16" x2="16" y2="10" stroke="currentColor" stroke-width="2"/><line x1="24" y1="16" x2="24" y2="10" stroke="currentColor" stroke-width="2"/><line x1="32" y1="16" x2="32" y2="10" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="25" r="2.4" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="30" cy="25" r="2.4" stroke="currentColor" stroke-width="1.6" fill="none"/>',
+  polish:'<circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2" fill="none"/><line x1="24" y1="4" x2="24" y2="9" stroke="currentColor" stroke-width="2"/><line x1="24" y1="39" x2="24" y2="44" stroke="currentColor" stroke-width="2"/>',
+};
+
+const TIME_SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+const WEEKDAY_LABEL = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+/* ---------- STATE ---------- */
+let state = {
+  step: 1,
+  service: null,
+  date: null,
+  time: null,
+  form: { nome:'', telefone:'', endereco:'', numero:'', bairro:'', cidade:'', complemento:'', modelo:'', obs:'', temEstrutura:false },
+};
+
+/* ---------- RENDER: SERVICES ---------- */
+function renderServiceGrid(){
+  const grid = document.getElementById('serviceGrid');
+  grid.innerHTML = SERVICES.map(s => `
+    <button class="service-card" data-id="${s.id}">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none">${ICONS[s.icon]}</svg>
+      <h3>${s.name}</h3>
+      <p>${s.short}</p>
+      <span class="tag">ver detalhes e fotos →</span>
+    </button>
+  `).join('');
+  grid.querySelectorAll('.service-card').forEach(card=>{
+    card.addEventListener('click', ()=> openServiceModal(card.dataset.id));
+  });
+}
+renderServiceGrid();
+
+/* ---------- MODAL ---------- */
+function openServiceModal(id){
+  const s = SERVICES.find(x=>x.id===id);
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <svg class="modal-icon" viewBox="0 0 48 48" fill="none">${ICONS[s.icon]}</svg>
+    <h3>${s.name}</h3>
+    <p class="desc">${s.long}</p>
+    <ul class="modal-list">${s.includes.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="modal-gallery">
+      <div class="photo-slot">foto em breve</div>
+      <div class="photo-slot">foto em breve</div>
+      <div class="photo-slot">foto em breve</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="chooseServiceBtn">Selecionar esse serviço</button>
+      <button class="btn btn-ghost" id="closeServiceBtn">Fechar</button>
+    </div>
+  `;
+  overlay.classList.add('open');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeServiceModal);
+  document.getElementById('closeServiceBtn').addEventListener('click', closeServiceModal);
+  document.getElementById('chooseServiceBtn').addEventListener('click', ()=>{
+    state.service = s;
+    state.step = 2;
+    closeServiceModal();
+    renderStep();
+    document.getElementById('agendamento').scrollIntoView();
+  });
+}
+function closeServiceModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'modalOverlay') closeServiceModal();
+});
+
+/* ---------- WEEKEND DATES ---------- */
+function getUpcomingWeekendDates(count=8){
+  const dates = [];
+  let d = new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()+1);
+  while(dates.length < count){
+    const dow = d.getDay();
+    if(dow === 6 || dow === 0){
+      const iso = d.toISOString().slice(0,10);
+      dates.push({ iso, dow: WEEKDAY_LABEL[dow], dnum: d.getDate(), month: MONTHS[d.getMonth()] });
+    }
+    d = new Date(d.getTime() + 86400000);
+  }
+  return dates;
+}
+
+/* ---------- STEPPER ---------- */
+const STEP_LABELS = ['Serviço','Data & horário','Seus dados','Confirmação'];
+function renderStepper(){
+  const el = document.getElementById('stepper');
+  el.innerHTML = STEP_LABELS.map((label,i)=>{
+    const n = i+1;
+    let cls = '';
+    if(n === state.step) cls = 'active';
+    else if(n < state.step) cls = 'done';
+    return `<div class="s ${cls}">${n}. ${label}</div>`;
+  }).join('');
+}
+
+/* ---------- STORAGE HELPERS ---------- */
+async function getDayRecord(iso){
+  try{
+    const res = await window.storage.get('day:'+iso, true);
+    if(res && res.value) return JSON.parse(res.value);
+    return { times:[], details:[] };
+  }catch(e){
+    return { times:[], details:[] };
+  }
+}
+async function saveDayRecord(iso, record){
+  try{
+    const res = await window.storage.set('day:'+iso, JSON.stringify(record), true);
+    return !!res;
+  }catch(e){
+    return false;
+  }
+}
+
+/* ---------- STEP RENDERERS ---------- */
+async function renderStep(){
+  renderStepper();
+  const body = document.getElementById('bookingBody');
+  const nav = document.getElementById('bookingNav');
+
+  if(state.step === 1){
+    body.innerHTML = `
+      <h3>Qual serviço você precisa?</h3>
+      <div class="sub">Selecione uma opção para continuar.</div>
+      <div class="pick-grid">
+        ${SERVICES.map(s => `
+          <button class="pick ${state.service && state.service.id===s.id ? 'selected':''}" data-id="${s.id}">
+            <b>${s.name}</b>
+            <span>${s.short}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    body.querySelectorAll('.pick').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const s = SERVICES.find(x=>x.id===btn.dataset.id);
+        state.service = s;
+        renderStep();
+      });
+    });
+    nav.innerHTML = `<span></span><button class="btn btn-gold" id="nextBtn" ${!state.service?'disabled':''}>Próximo</button>`;
+    document.getElementById('nextBtn').addEventListener('click', ()=>{ state.step=2; renderStep(); });
+  }
+
+  else if(state.step === 2){
+    const dates = getUpcomingWeekendDates(8);
+    body.innerHTML = `
+      <h3>Escolha o dia</h3>
+      <div class="sub">Atendemos apenas aos sábados e domingos.</div>
+      <div class="date-row" id="dateRow">
+        ${dates.map(d => `
+          <button class="date-chip ${state.date && state.date.iso===d.iso ? 'selected':''}" data-iso="${d.iso}">
+            <div class="dow">${d.dow}</div>
+            <div class="dnum">${d.dnum}</div>
+            <div class="dow">${d.month}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div id="timeArea" style="margin-top:26px;"></div>
+    `;
+    body.querySelectorAll('.date-chip').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const d = dates.find(x=>x.iso===btn.dataset.iso);
+        state.date = d;
+        state.time = null;
+        body.querySelectorAll('.date-chip').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        await renderTimeArea();
+        updateStep2Nav();
+      });
+    });
+    if(state.date){ renderTimeArea(); }
+    nav.innerHTML = `<button class="btn btn-ghost" id="backBtn">Voltar</button><button class="btn btn-gold" id="nextBtn" disabled>Próximo</button>`;
+    document.getElementById('backBtn').addEventListener('click', ()=>{ state.step=1; renderStep(); });
+    updateStep2Nav();
+  }
+
+  else if(state.step === 3){
+    const f = state.form;
+    body.innerHTML = `
+      <h3>Seus dados e endereço</h3>
+      <div class="sub">Essas informações são usadas apenas para o atendimento.</div>
+      <div class="form-grid">
+        <div class="field"><label>NOME COMPLETO</label><input id="f_nome" value="${f.nome}" placeholder="Seu nome"></div>
+        <div class="field"><label>TELEFONE / WHATSAPP</label><input id="f_telefone" value="${f.telefone}" placeholder="(00) 00000-0000"></div>
+        <div class="field full"><label>MODELO E COR DO VEÍCULO</label><input id="f_modelo" value="${f.modelo}" placeholder="Ex: Onix prata"></div>
+        <div class="field"><label>RUA</label><input id="f_endereco" value="${f.endereco}" placeholder="Rua / Avenida"></div>
+        <div class="field"><label>NÚMERO</label><input id="f_numero" value="${f.numero}" placeholder="Nº"></div>
+        <div class="field"><label>BAIRRO</label><input id="f_bairro" value="${f.bairro}" placeholder="Bairro"></div>
+        <div class="field"><label>CIDADE</label><input id="f_cidade" value="${f.cidade}" placeholder="Cidade"></div>
+        <div class="field full"><label>COMPLEMENTO / PONTO DE REFERÊNCIA</label><input id="f_complemento" value="${f.complemento}" placeholder="Opcional"></div>
+        <div class="field full"><label>OBSERVAÇÕES</label><textarea id="f_obs" placeholder="Opcional">${f.obs}</textarea></div>
+        <label class="check-box full" id="checkBoxWrap">
+          <input type="checkbox" id="f_estrutura" ${f.temEstrutura?'checked':''}>
+          <div class="txt">
+            <b>Sua casa tem um espaço com água e energia?</b>
+            <span>Precisamos de um ponto de água (torneira/mangueira) e uma tomada acessível no local para realizar o serviço.</span>
+          </div>
+        </label>
+      </div>
+    `;
+    nav.innerHTML = `<button class="btn btn-ghost" id="backBtn">Voltar</button><button class="btn btn-gold" id="nextBtn">Revisar pedido</button>`;
+    document.getElementById('backBtn').addEventListener('click', ()=>{ collectForm(); state.step=2; renderStep(); });
+    document.getElementById('nextBtn').addEventListener('click', ()=>{
+      collectForm();
+      if(!f.nome || !f.telefone || !f.endereco || !f.numero || !f.bairro || !f.cidade){
+        alert('Preencha nome, telefone e endereço completo para continuar.');
+        return;
+      }
+      if(!f.temEstrutura){
+        document.getElementById('checkBoxWrap').classList.add('invalid');
+        alert('Precisamos confirmar que há água e energia disponíveis no local para continuar.');
+        return;
+      }
+      state.step = 4;
+      renderStep();
+    });
+  }
+
+  else if(state.step === 4){
+    const f = state.form;
+    body.innerHTML = `
+      <h3>Confirme seu agendamento</h3>
+      <div class="sub">Revise as informações antes de confirmar.</div>
+      <div class="summary-box">
+        <div class="summary-row"><span>Serviço</span><span>${state.service.name}</span></div>
+        <div class="summary-row"><span>Data</span><span>${state.date.dow} · ${state.date.dnum} ${state.date.month}</span></div>
+        <div class="summary-row"><span>Horário</span><span>${state.time}</span></div>
+        <div class="summary-row"><span>Cliente</span><span>${f.nome}</span></div>
+        <div class="summary-row"><span>Telefone</span><span>${f.telefone}</span></div>
+        <div class="summary-row"><span>Veículo</span><span>${f.modelo || '—'}</span></div>
+        <div class="summary-row"><span>Endereço</span><span>${f.endereco}, ${f.numero} — ${f.bairro}, ${f.cidade}</span></div>
+        <div class="summary-row"><span>Água/energia no local</span><span>Confirmado</span></div>
+      </div>
+      <div id="confirmArea"></div>
+    `;
+    nav.innerHTML = `<button class="btn btn-ghost" id="backBtn">Voltar</button><button class="btn btn-gold" id="confirmBtn">Confirmar agendamento</button>`;
+    document.getElementById('backBtn').addEventListener('click', ()=>{ state.step=3; renderStep(); });
+    document.getElementById('confirmBtn').addEventListener('click', confirmBooking);
+  }
+
+  else if(state.step === 5){
+    const f = state.form;
+    const code = state.code;
+    nav.innerHTML = '';
+    body.innerHTML = `
+      <div class="ticket-wrap">
+        <div class="ticket">
+          <div class="ticket-top">
+            <b>IN HOUSE</b>
+            <div class="ticket-code">CÓD. ${code}</div>
+          </div>
+          <div class="ticket-row"><span>Serviço</span><b>${state.service.name}</b></div>
+          <div class="ticket-row"><span>Data</span><b>${state.date.dow} ${state.date.dnum} ${state.date.month}</b></div>
+          <div class="ticket-row"><span>Horário</span><b>${state.time}</b></div>
+          <div class="ticket-row"><span>Cliente</span><b>${f.nome}</b></div>
+          <div class="ticket-row"><span>Endereço</span><b>${f.endereco}, ${f.numero} — ${f.bairro}</b></div>
+          <div class="ticket-ok">agendamento confirmado</div>
+        </div>
+      </div>
+    `;
+    const navFooter = document.getElementById('bookingNav');
+    navFooter.innerHTML = `<span></span><button class="btn btn-ghost" id="newBookingBtn">Novo agendamento</button>`;
+    document.getElementById('newBookingBtn').addEventListener('click', resetBooking);
+  }
+}
+
+function collectForm(){
+  const ids = ['nome','telefone','modelo','endereco','numero','bairro','cidade','complemento','obs'];
+  ids.forEach(id=>{
+    const el = document.getElementById('f_'+id);
+    if(el) state.form[id] = el.value.trim();
+  });
+  const chk = document.getElementById('f_estrutura');
+  if(chk) state.form.temEstrutura = chk.checked;
+}
+
+function updateStep2Nav(){
+  const nextBtn = document.getElementById('nextBtn');
+  if(!nextBtn) return;
+  nextBtn.disabled = !(state.date && state.time);
+  nextBtn.onclick = ()=>{ state.step=3; renderStep(); };
+}
+
+async function renderTimeArea(){
+  const timeArea = document.getElementById('timeArea');
+  timeArea.innerHTML = `<div class="hint">Carregando horários disponíveis...</div>`;
+  const record = await getDayRecord(state.date.iso);
+  const booked = record.times || [];
+  timeArea.innerHTML = `
+    <div class="sub" style="margin-bottom:8px;">Horários — ${state.date.dow} ${state.date.dnum} ${state.date.month}</div>
+    <div class="time-grid">
+      ${TIME_SLOTS.map(t => `
+        <button class="time-slot ${state.time===t?'selected':''}" data-t="${t}" ${booked.includes(t)?'disabled':''}>${t}</button>
+      `).join('')}
+    </div>
+    <div class="hint">Horários riscados já estão reservados por outro cliente.</div>
+  `;
+  timeArea.querySelectorAll('.time-slot:not(:disabled)').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      state.time = btn.dataset.t;
+      timeArea.querySelectorAll('.time-slot').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateStep2Nav();
+    });
+  });
+}
+
+async function confirmBooking(){
+  const confirmBtn = document.getElementById('confirmBtn');
+  confirmBtn.disabled = true;
+  confirmBtn.textContent = 'Confirmando...';
+  try{
+    const record = await getDayRecord(state.date.iso);
+    if(record.times.includes(state.time)){
+      alert('Esse horário acabou de ser reservado por outro cliente. Escolha outro horário.');
+      state.step = 2;
+      state.time = null;
+      confirmBtn.disabled = false;
+      renderStep();
+      return;
+    }
+    record.times.push(state.time);
+    record.details.push({
+      time: state.time,
+      service: state.service.name,
+      nome: state.form.nome,
+      telefone: state.form.telefone,
+      endereco: `${state.form.endereco}, ${state.form.numero} - ${state.form.bairro}, ${state.form.cidade}`,
+      complemento: state.form.complemento,
+      modelo: state.form.modelo,
+      obs: state.form.obs,
+      temEstrutura: state.form.temEstrutura,
+    });
+    const ok = await saveDayRecord(state.date.iso, record);
+    if(!ok){
+      alert('Não foi possível confirmar agora. Tente novamente em instantes.');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Confirmar agendamento';
+      return;
+    }
+    state.code = 'IH-' + Math.random().toString(36).slice(2,7).toUpperCase();
+    state.step = 5;
+    renderStep();
+  }catch(e){
+    alert('Erro ao confirmar o agendamento. Tente novamente.');
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = 'Confirmar agendamento';
+  }
+}
+
+function resetBooking(){
+  state = { step:1, service:null, date:null, time:null, form:{ nome:'', telefone:'', endereco:'', numero:'', bairro:'', cidade:'', complemento:'', modelo:'', obs:'', temEstrutura:false } };
+  renderStep();
+  document.getElementById('agendamento').scrollIntoView();
+}
+
+renderStep();
+
+/* ---------- MOBILE MENU ---------- */
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+burgerBtn.addEventListener('click', ()=>{ mobileMenu.classList.toggle('open'); });
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+</script>
+</body>
+</html>
